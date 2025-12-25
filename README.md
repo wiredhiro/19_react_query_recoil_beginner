@@ -1,46 +1,45 @@
-# Getting Started with Create React App
+# React Query + Recoil 入門サンプル
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+React Query と Recoil を組み合わせた基本的なデータフェッチアプリです。
 
-## Available Scripts
+## 技術スタック
 
-In the project directory, you can run:
+- React 18 (TypeScript)
+- TanStack React Query - サーバーデータのフェッチ・キャッシュ管理
+- Recoil - クライアント側の状態管理
+- Axios - HTTPリクエスト
 
-### `npm start`
+## 機能
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+JSONPlaceholder API から投稿データを取得し、一覧表示します。
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+## セットアップ
 
-### `npm test`
+```bash
+npm install
+npm start
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+http://localhost:3000 で開きます。
 
-### `npm run build`
+## ファイル構成
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```
+src/
+├── App.tsx          # メインコンポーネント（Provider設定）
+├── DataComponent.tsx # データ表示コンポーネント
+├── atoms.ts         # Recoil atom定義
+├── fetchData.ts     # API呼び出し関数
+└── types.ts         # 型定義
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## 処理の流れ
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+1. `fetchData.ts` - Axiosで外部APIからPostsを取得
+2. `DataComponent.tsx` - React Queryでデータをフェッチし、Recoilのatomに保存
+3. 投稿のタイトルと本文をリスト表示
 
-### `npm run eject`
+## ポイント
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
-
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
-
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
+- **React Query**: データフェッチ、ローディング状態、エラーハンドリングを担当
+- **Recoil**: 取得したデータをグローバルステートとして管理
